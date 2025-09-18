@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babe - AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="bot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="header-info">
+                <h2>Babe</h2>
+                <span class="status">
+                    <div class="status-dot"></div>
+                    Online
+                </span>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="voiceChatToggle" title="Voice Chat Mode">
+                    <i class="fas fa-comments"></i>
+                </button>
+                <button class="action-btn" id="voiceToggle" title="Toggle Voice Assistant">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="action-btn" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="action-btn" id="settingsToggle" title="Settings & Profile">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-bubble">
+                    <div class="message-content">Hello! I'm Babe, your AI assistant! 🤖 I can chat in Hindi/English, tell jokes 😄, share stories 📚, play games 🎮, and much more! Try saying "help" to see all my features, or just start chatting! ✨
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-bubble typing">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <div class="input-container">
+                <button id="voiceButton" class="voice-btn" title="Hold to speak">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <input type="text" id="userInput" placeholder="Type your message or say 'Hey babe'..."
+                    autocomplete="off">
+                <button id="speakerButton" class="voice-btn" title="Toggle AI Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button id="sendButton">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="voice-status" id="voiceStatus">
+            <div class="listening-indicator">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+            <span class="status-text">Listening for "Hey babe"...</span>
+        </div>
+
+        <!-- Voice Chat Controls -->
+        <div class="voice-chat-controls" id="voiceChatControls">
+            <div class="voice-chat-info">
+                <div class="voice-chat-status">
+                    <div class="status-indicator" id="voiceChatStatus">
+                        <i class="fas fa-microphone"></i>
+                        <span>Voice Chat Active</span>
+                    </div>
+                    <div class="conversation-timer" id="conversationTimer">00:00</div>
+                </div>
+                <div class="voice-chat-actions">
+                    <button class="voice-action-btn" id="muteToggle" title="Mute/Unmute">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="voice-action-btn danger" id="endVoiceChat" title="End Voice Chat">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings & Profile Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-cog"></i> Settings & Profile</h2>
+                <button class="close-btn" id="closeSettings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-content">
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="profile">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="tab-btn" data-tab="preferences">
+                        <i class="fas fa-sliders-h"></i> Preferences
+                    </button>
+                    <button class="tab-btn" data-tab="voice">
+                        <i class="fas fa-microphone-alt"></i> Voice
+                    </button>
+                    <button class="tab-btn" data-tab="about">
+                        <i class="fas fa-info-circle"></i> About
+                    </button>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="tab-content active" id="profile-tab">
+                    <div class="profile-section">
+                        <div class="profile-avatar">
+                            <div class="avatar-circle" id="userAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <button class="change-avatar-btn" id="changeAvatar">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label for="userName">Your Name</label>
+                                <input type="text" id="userName" placeholder="Enter your name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userNickname">Nickname for Babe</label>
+                                <input type="text" id="userNickname" placeholder="What should Babe call you?">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="relationshipStatus">Relationship</label>
+                                <select id="relationshipStatus">
+                                    <option value="friend">Friend</option>
+                                    <option value="partner">Partner</option>
+                                    <option value="companion">Companion</option>
+                                    <option value="assistant">Assistant</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div class="tab-content" id="preferences-tab">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-palette"></i> Appearance</h3>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <div class="theme-selector">
+                                <button class="theme-option active" data-theme="light">
+                                    <i class="fas fa-sun"></i> Light
+                                </button>
+                                <button class="theme-option" data-theme="dark">
+                                    <i class="fas fa-moon"></i> Dark
+                                </button>
+                                <button class="theme-option" data-theme="auto">
+                                    <i class="fas fa-adjust"></i> Auto
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="chatBubbleStyle">Chat Bubble Style</label>
+                            <select id="chatBubbleStyle">
+                                <option value="rounded">Rounded</option>
+                                <option value="square">Square</option>
+                                <option value="minimal">Minimal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3><i class="fas fa-comments"></i> Chat Behavior</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="showTypingIndicator" checked>
+                                Show typing indicator
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="showTimestamps" checked>
+                                Show message timestamps
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoScroll" checked>
+                                Auto-scroll to new messages
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Tab -->
+                <div class="tab-content" id="voice-tab">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-volume-up"></i> Voice Settings</h3>
+
+                        <div class="setting-item">
+                            <label for="voiceRate">Speech Rate</label>
+                            <input type="range" id="voiceRate" min="0.5" max="2" step="0.1" value="0.9">
+                            <span class="range-value">0.9x</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="voicePitch">Voice Pitch</label>
+                            <input type="range" id="voicePitch" min="0" max="2" step="0.1" value="1">
+                            <span class="range-value">1.0</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="voiceVolume">Volume</label>
+                            <input type="range" id="voiceVolume" min="0" max="1" step="0.1" value="0.8">
+                            <span class="range-value">80%</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="languageSelect">Language</label>
+                            <select id="languageSelect">
+                                <option value="en-IN">English (India)</option>
+                                <option value="hi-IN">Hindi (India)</option>
+                                <option value="en-US">English (US)</option>
+                                <option value="en-GB">English (UK)</option>
+                                <option value="ta-IN">Tamil (India)</option>
+                                <option value="te-IN">Telugu (India)</option>
+                                <option value="kn-IN">Kannada (India)</option>
+                                <option value="ml-IN">Malayalam (India)</option>
+                                <option value="mr-IN">Marathi (India)</option>
+                                <option value="gu-IN">Gujarati (India)</option>
+                                <option value="bn-IN">Bengali (India)</option>
+                                <option value="pa-IN">Punjabi (India)</option>
+                                <option value="or-IN">Odia (India)</option>
+                                <option value="as-IN">Assamese (India)</option>
+                                <option value="ur-IN">Urdu (India)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="voiceSelect">Voice</label>
+                            <select id="voiceSelect">
+                                <option value="auto">Auto (Indian Languages Preferred)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <button class="test-voice-btn" id="testVoice">
+                                <i class="fas fa-play"></i> Test Voice
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3><i class="fas fa-microphone"></i> Wake Word</h3>
+                        <div class="setting-item">
+                            <label for="wakeWord">Custom Wake Word</label>
+                            <input type="text" id="wakeWord" value="hey babe" placeholder="Enter wake word">
+                            <small>Current: "Hey babe"</small>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="wakeWordSound" checked>
+                                Play sound on wake word detection
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3><i class="fas fa-comments"></i> Voice Chat</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="voiceChatAutoResponse" checked>
+                                Automatic voice responses in chat mode
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="voiceChatSilenceTimeout">Silence timeout (seconds)</label>
+                            <input type="range" id="voiceChatSilenceTimeout" min="1" max="10" step="1" value="3">
+                            <span class="range-value">3s</span>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="voiceChatContextual" checked>
+                                Use conversation context for better responses
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Tab -->
+                <div class="tab-content" id="about-tab">
+                    <div class="about-section">
+                        <div class="about-header">
+                            <div class="about-avatar">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Babe AI Assistant</h3>
+                            <p>Version 1.0.0</p>
+                        </div>
+
+                        <div class="about-info">
+                            <h4>Features</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Voice Recognition & Wake Words</li>
+                                <li><i class="fas fa-check"></i> Text-to-Speech Responses</li>
+                                <li><i class="fas fa-check"></i> Customizable Themes</li>
+                                <li><i class="fas fa-check"></i> Personal Profile Settings</li>
+                                <li><i class="fas fa-check"></i> Responsive Design</li>
+                            </ul>
+
+                            <h4>Privacy</h4>
+                            <p>All your data is stored locally in your browser. No information is sent to external
+                                servers.</p>
+
+                            <div class="about-actions">
+                                <button class="action-button" id="exportSettings">
+                                    <i class="fas fa-download"></i> Export Settings
+                                </button>
+                                <button class="action-button" id="importSettings">
+                                    <i class="fas fa-upload"></i> Import Settings
+                                </button>
+                                <button class="action-button danger" id="resetSettings">
+                                    <i class="fas fa-trash"></i> Reset All Settings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelSettings">Cancel</button>
+                <button class="btn-primary" id="saveSettings">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
